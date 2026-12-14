@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from routers import tasks
+from routers import stats, tasks
 
 app = FastAPI(
     title="ToDo лист API",
@@ -11,7 +11,8 @@ app = FastAPI(
     },
 )
 
-app.include_router(tasks.router)
+app.include_router(tasks.router, prefix="/api/v1")
+app.include_router(stats.router, prefix="/api/v1")
 
 
 @app.get("/")
@@ -23,8 +24,3 @@ async def welcome() -> dict:
         "api_version": app.version,
         "api_author": app.contact["name"] if app.contact else None,
     }
-
-@app.post("/tasks")
-async def create_task(task: dict):
-    return {"message": "Задача успешно создана", "task": task}
-
